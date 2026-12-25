@@ -61,6 +61,10 @@ button,a.btn{font:inherit;cursor:pointer;touch-action:manipulation}
 .v2{right:-3%;bottom:-1rem;width:56%;aspect-ratio:800/640;background-image:var(--r-bot)}
 .v3{right:-3%;width:46%;aspect-ratio:660/860;background-image:var(--r-top);top:-1.8rem}
 
+.mute{display:none}
+.js .mute{display:grid;place-items:center;position:fixed;z-index:5;right:calc(50% - var(--col)/2 + 12px);bottom:calc(12px + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;border-radius:50%;border:1px solid var(--edge);color:var(--bronze);background:rgba(255,251,242,.88);box-shadow:0 4px 12px rgba(96,62,20,.24)}
+.mute svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mute .off,.mute[aria-pressed=false] .on{display:none}.mute[aria-pressed=false] .off{display:inline}
 /* ---------- opening: the hero's own arch, closed by two doors ---------- */
 .gate,.seal,.hint{display:none}
 .js .gate{display:block;position:absolute;inset:0;perspective:1100px;-webkit-clip-path:polygon(14.00% 100.00%,14.00% 39.75%,13.10% 38.07%,12.66% 36.52%,12.66% 35.10%,13.12% 33.81%,14.04% 32.66%,15.41% 31.64%,17.23% 30.75%,19.50% 30.00%,19.23% 28.46%,19.44% 27.08%,20.11% 25.86%,21.25% 24.81%,22.86% 23.93%,24.94% 23.20%,27.48% 22.64%,30.50% 22.25%,31.01% 21.07%,31.78% 20.03%,32.82% 19.13%,34.12% 18.38%,35.70% 17.76%,37.53% 17.28%,39.63% 16.95%,42.00% 16.75%,43.33% 16.34%,44.56% 15.86%,45.70% 15.31%,46.75% 14.69%,47.70% 14.00%,48.56% 13.23%,49.33% 12.40%,50.00% 11.50%,50.67% 12.40%,51.44% 13.23%,52.30% 14.00%,53.25% 14.69%,54.30% 15.31%,55.44% 15.86%,56.67% 16.34%,58.00% 16.75%,60.37% 16.95%,62.47% 17.28%,64.30% 17.76%,65.88% 18.38%,67.18% 19.13%,68.22% 20.03%,68.99% 21.07%,69.50% 22.25%,72.52% 22.64%,75.06% 23.20%,77.14% 23.93%,78.75% 24.81%,79.89% 25.86%,80.56% 27.08%,80.77% 28.46%,80.50% 30.00%,82.77% 30.75%,84.59% 31.64%,85.96% 32.66%,86.88% 33.81%,87.34% 35.10%,87.34% 36.52%,86.90% 38.07%,86.00% 39.75%,86.00% 100.00%);clip-path:polygon(14.00% 100.00%,14.00% 39.75%,13.10% 38.07%,12.66% 36.52%,12.66% 35.10%,13.12% 33.81%,14.04% 32.66%,15.41% 31.64%,17.23% 30.75%,19.50% 30.00%,19.23% 28.46%,19.44% 27.08%,20.11% 25.86%,21.25% 24.81%,22.86% 23.93%,24.94% 23.20%,27.48% 22.64%,30.50% 22.25%,31.01% 21.07%,31.78% 20.03%,32.82% 19.13%,34.12% 18.38%,35.70% 17.76%,37.53% 17.28%,39.63% 16.95%,42.00% 16.75%,43.33% 16.34%,44.56% 15.86%,45.70% 15.31%,46.75% 14.69%,47.70% 14.00%,48.56% 13.23%,49.33% 12.40%,50.00% 11.50%,50.67% 12.40%,51.44% 13.23%,52.30% 14.00%,53.25% 14.69%,54.30% 15.31%,55.44% 15.86%,56.67% 16.34%,58.00% 16.75%,60.37% 16.95%,62.47% 17.28%,64.30% 17.76%,65.88% 18.38%,67.18% 19.13%,68.22% 20.03%,68.99% 21.07%,69.50% 22.25%,72.52% 22.64%,75.06% 23.20%,77.14% 23.93%,78.75% 24.81%,79.89% 25.86%,80.56% 27.08%,80.77% 28.46%,80.50% 30.00%,82.77% 30.75%,84.59% 31.64%,85.96% 32.66%,86.88% 33.81%,87.34% 35.10%,87.34% 36.52%,86.90% 38.07%,86.00% 39.75%,86.00% 100.00%)}
@@ -186,6 +190,7 @@ button,a.btn{font:inherit;cursor:pointer;touch-action:manipulation}
 <body>
 
 <div class="backdrop" aria-hidden="true"></div>
+<button class="mute" id="sound" aria-label="Sound effects" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4Z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 <main class="card" id="card">
 
   <section class="hero">
@@ -337,6 +342,67 @@ const $ = id => document.getElementById(id), root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 history.scrollRestoration = 'manual';
 
+/* sound effects, all made in the browser: no audio files */
+function makeSounds(ctx) {
+  const out = ctx.createGain(), limit = ctx.createDynamicsCompressor(), room = ctx.createConvolver(), wet = ctx.createGain(), sr = ctx.sampleRate;
+  out.gain.value = .8; wet.gain.value = .3;
+  out.connect(limit); room.connect(wet).connect(limit); out.connect(room); limit.connect(ctx.destination);
+  const noise = ctx.createBuffer(1, sr * 2, sr), tail = ctx.createBuffer(2, sr * 1.8, sr);
+  noise.getChannelData(0).forEach((_, i, a) => a[i] = Math.random() * 2 - 1);
+  for (const c of [0, 1]) tail.getChannelData(c).forEach((_, i, a) => a[i] = (Math.random() * 2 - 1) * (1 - i / a.length) ** 3.2);
+  room.buffer = tail;
+  const env = (t, peak, rise, fall) => { const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + rise); g.gain.exponentialRampToValueAtTime(.0001, t + rise + fall); g.connect(out); return g; };
+  const tone = (f, t, v, fall, rise = .004) => { const o = ctx.createOscillator(); o.frequency.value = f; o.connect(env(t, v, rise, fall)); o.start(t); o.stop(t + rise + fall + .05); return o; };
+  const bell = (f, t, v, d) => { tone(f, t, v, d); tone(f * 2.76, t, v * .22, d * .45); tone(f * 5.4, t, v * .07, d * .2); };
+  const air = (type, f, q) => { const s = ctx.createBufferSource(), b = ctx.createBiquadFilter(); s.buffer = noise; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; s.connect(b); return [s, b]; };
+  let rubGain;
+  return {
+    out,
+    open(still) { // latch, air as the glass swings, rising harp
+      const t = ctx.currentTime + .02;
+      if (!still) {
+        for (const [d, v] of [[0, .22], [.075, .13]]) { const [s, b] = air('bandpass', 2300, 2.5); b.connect(env(t + d, v, .001, .045)); s.start(t + d); s.stop(t + d + .1); }
+        tone(170, t, .2, .16).frequency.exponentialRampToValueAtTime(80, t + .15);
+        const [s, b] = air('bandpass', 320, .9), g = ctx.createGain();
+        b.frequency.setValueAtTime(320, t + .2); b.frequency.exponentialRampToValueAtTime(1500, t + 1.1); b.frequency.exponentialRampToValueAtTime(420, t + 2.1);
+        g.gain.setValueAtTime(0, t + .2); g.gain.linearRampToValueAtTime(.13, t + 1); g.gain.linearRampToValueAtTime(0, t + 2.1);
+        b.connect(g).connect(out); s.start(t + .2); s.stop(t + 2.15);
+      }
+      [293.7, 370, 440, 587.3, 659.3, 740, 880, 1174.7].forEach((f, i) => bell(f, t + (still ? 0 : .4) + i * .165, .13 - i * .006, 1.7));
+      if (!still) [293.7, 440, 740].forEach(f => tone(f, t + 1.6, .06, 2.4, .25));
+    },
+    rub(speed) { // foil under a fingertip, louder when faster
+      const t = ctx.currentTime;
+      if (!rubGain) { const [s, b] = air('bandpass', 3400, .8); rubGain = ctx.createGain(); rubGain.gain.value = 0; b.connect(rubGain).connect(out); s.start(); }
+      rubGain.gain.cancelScheduledValues(t); rubGain.gain.setTargetAtTime(Math.min(.2, .05 + speed * .004), t, .015); rubGain.gain.setTargetAtTime(0, t + .06, .04);
+    },
+    tile(n) { bell([587.3, 740, 880][n - 1] || 880, ctx.currentTime + .01, .2, 1.4); },
+    reveal() {
+      const t = ctx.currentTime + .18, up = [880, 1174.7, 1318.5, 1480, 1760, 2349.3];
+      [293.7, 440, 587.3, 740].forEach(f => bell(f, t, .1, 2.4));
+      for (let i = 0; i < 16; i++) bell(up[(i * 5 + (i >> 1)) % 6], t + .1 + i * .11, .055 * (1 - i / 20), .9);
+    }
+  };
+}
+let ctx, sfx, soundOn = true;
+try { soundOn = localStorage.getItem('sound') !== 'off'; } catch {}
+const play = (name, arg) => {
+  if (!soundOn) return;
+  try { // sound is a bonus: never let it stop the invitation
+    if (!sfx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); sfx = makeSounds(ctx); }
+    if (ctx.state !== 'running') ctx.resume();
+    sfx[name](arg);
+  } catch {}
+};
+const showSound = () => $('sound').setAttribute('aria-pressed', soundOn);
+showSound();
+$('sound').onclick = () => {
+  soundOn = !soundOn; showSound();
+  try { localStorage.setItem('sound', soundOn ? 'on' : 'off'); } catch {}
+  if (sfx) sfx.out.gain.value = soundOn ? .8 : 0;
+  play('tile', 1);
+};
+
 /* opening */
 const card = $('card'), rest = card.querySelectorAll('section:not(.hero)');
 rest.forEach(s => s.inert = true);
@@ -344,6 +410,7 @@ $('seal').onclick = () => {
   if (root.classList.contains('opening')) return;
   scrollTo(0, 0);
   root.classList.add('opening');
+  play('open', calm);
   setTimeout(() => {
     ['gate', 'seal', 'hint'].forEach(id => $(id).remove());
     root.classList.remove('sealed', 'opening');
@@ -361,9 +428,12 @@ function watch() {
 /* scratch tiles */
 const tiles = [...document.querySelectorAll('.tile')];
 function finish(t) {
+  if (t.classList.contains('done')) return;
   t.classList.add('done');
+  play('tile', tiles.filter(x => x.classList.contains('done')).length);
   if (tiles.every(x => x.classList.contains('done')) && $('revealed').hidden) {
     $('reveal').hidden = true; $('tip').textContent = 'Save the day'; $('revealed').hidden = false;
+    play('reveal');
     if (!calm) petals();
   }
 }
@@ -379,7 +449,7 @@ tiles.forEach(t => {
   g.globalCompositeOperation = 'destination-out'; g.lineWidth = 62; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#000';
   let last = null;
   const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
-  const rub = e => { const p = at(e); g.beginPath(); g.moveTo(...(last || p)); g.lineTo(p[0] + .1, p[1]); g.stroke(); last = p; };
+  const rub = e => { const p = at(e); if (last) play('rub', Math.hypot(p[0] - last[0], p[1] - last[1])); g.beginPath(); g.moveTo(...(last || p)); g.lineTo(p[0] + .1, p[1]); g.stroke(); last = p; };
   const check = () => {
     if (!last) return; last = null;
     const d = g.getImageData(0, 0, W, H).data; let n = 0, all = 0;
